@@ -1,0 +1,158 @@
+[
+  {
+    "name": "read_file",
+    "description": "Read the contents of a file. The file path should be relative to the project root. You can optionally specify line ranges with the 'lines' parameter (e.g., \"1-200, 450-520\"). If 'lines' is omitted, return the first ~500 lines.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": { "type": "string", "example": "src/App.tsx" },
+        "lines": { "type": "string", "example": "1-200, 450-520" }
+      },
+      "required": ["file_path"]
+    }
+  },
+  {
+    "name": "search_files",
+    "description": "Regex-based code search with file filtering and context. Search using a regex pattern across files. Parameters: query (regex), include_pattern (glob), exclude_pattern (glob), case_sensitive (default: false).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": { "type": "string", "example": "useEffect\\(" },
+        "include_pattern": { "type": "string", "example": "src/" },
+        "exclude_pattern": { "type": "string", "example": "src/components/ui/" },
+        "case_sensitive": { "type": "boolean", "example": false }
+      },
+      "required": ["query", "include_pattern"]
+    }
+  },
+  {
+    "name": "write_file",
+    "description": "Write a file (create or overwrite). The file path must be relative to the project root. Use this mainly to create new files or when line-based replacement is not suitable.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": { "type": "string", "example": "src/main.ts" },
+        "content": { "type": "string", "example": "console.log('Hello, World!')" }
+      },
+      "required": ["file_path", "content"]
+    }
+  },
+  {
+    "name": "replace_lines",
+    "description": "Line-based search and replace in an existing file using explicit line numbers (1-indexed). Preferred tool to modify existing code without rewriting full files.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": { "type": "string", "example": "src/components/TaskList.tsx" },
+        "search": { "type": "string", "example": "const x = 1;\\n...\\nconst y = 2;" },
+        "first_replaced_line": { "type": "number", "example": 15 },
+        "last_replaced_line": { "type": "number", "example": 28 },
+        "replace": { "type": "string", "example": "const x = 1;\\nconst y = 3;" }
+      },
+      "required": ["file_path", "search", "first_replaced_line", "last_replaced_line", "replace"]
+    }
+  },
+  {
+    "name": "rename_file",
+    "description": "Rename a file. Both original_file_path and new_file_path must be relative to the project root.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "original_file_path": { "type": "string", "example": "src/main.ts" },
+        "new_file_path": { "type": "string", "example": "src/main_new.ts" }
+      },
+      "required": ["original_file_path", "new_file_path"]
+    }
+  },
+  {
+    "name": "delete_file",
+    "description": "Delete a file. The file path must be relative to the project root.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": { "type": "string", "example": "src/App.tsx" }
+      },
+      "required": ["file_path"]
+    }
+  },
+  {
+    "name": "add_dependency",
+    "description": "Add a dependency to the project. Format: package-name@version (e.g., \"lodash@latest\").",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "package": { "type": "string", "example": "lodash@latest" }
+      },
+      "required": ["package"]
+    }
+  },
+  {
+    "name": "remove_dependency",
+    "description": "Remove/uninstall a dependency from the project (e.g., \"lodash\").",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "package": { "type": "string", "example": "lodash" }
+      },
+      "required": ["package"]
+    }
+  },
+  {
+    "name": "run_npm_commands",
+    "description": "Run npm commands like 'npm install', 'npm run dev', and 'npm run build' in the project directory.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "enum": ["install", "dev", "build", "install_and_dev", "install_and_build"],
+          "description": "The npm command to run. 'install_and_dev' runs npm install then npm run dev. 'install_and_build' runs npm install then npm run build."
+        }
+      },
+      "required": ["command"]
+    }
+  },
+  {
+    "name": "run_shell",
+    "description": "Run an arbitrary shell command inside the project directory (base_path). Use this to scaffold with create-next-app (npx) and other one-off commands when needed.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Shell command to execute (PowerShell/cmd on Windows, bash on Unix). Example: npx create-next-app@latest . --ts --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes"
+        },
+        "timeout_s": {
+          "type": "integer",
+          "description": "Timeout in seconds. Use a higher value for create-next-app installs.",
+          "minimum": 1,
+          "maximum": 3600,
+          "default": 1200
+        }
+      },
+      "required": ["command"]
+    }
+  },
+  {
+    "name": "read_terminal_logs",
+    "description": "Read terminal logs and errors to help diagnose and fix issues in the application.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "log_type": {
+          "type": "string",
+          "enum": ["error", "warning", "all"],
+          "default": "all"
+        },
+        "max_lines": {
+          "type": "integer",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "search_term": { "type": "string" }
+      },
+      "required": []
+    }
+  }
+]

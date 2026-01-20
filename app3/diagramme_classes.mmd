@@ -1,0 +1,88 @@
+```mermaid
+classDiagram
+    %% run_agent.py
+    class RunAgent {
+        +main()
+        -_has_next_scaffold(path: Path) bool
+        -_reset_output_dir(path: Path) None
+    }
+
+    %% interactive_agent.py
+    class InteractiveAgent {
+        +run_interactive_agent(base_path: str, tools_json_path: str, max_steps: int = 50)
+        -_print_preview(tool_name: str, result: str) None
+        -_looks_like_npm_failure(npm_tool_result: str) bool
+        -_looks_like_dev_ready(npm_tool_result: str) bool
+        -_looks_like_npm_success(npm_tool_result: str) bool
+    }
+
+    %% repo_tools.py
+    class RepoTools {
+        +tool_read_file(base_path, file_path, lines=None)
+        +tool_search_files(base_path, query, include_pattern="**/*", exclude_pattern=None, case_sensitive=False)
+        +tool_write_file(base_path, file_path, content)
+        +tool_replace_lines(base_path, file_path, search, first_replaced_line, last_replaced_line, replace)
+        +tool_rename_file(base_path, original_file_path, new_file_path)
+        +tool_delete_file(base_path, file_path)
+        +tool_add_dependency(base_path, package)
+        +tool_remove_dependency(base_path, package)
+        +tool_run_shell(base_path, command, timeout_s=1200)
+        +tool_run_npm_commands(base_path, command)
+        +tool_read_terminal_logs(base_path, log_type="all", max_lines=200, search_term=None)
+        -_safe_resolve_under(base: Path, path) Path
+        -_maybe_unescape_text(s: str) str
+        -_parse_line_ranges(ranges: str) List[Tuple[int, int]]
+        -_run_subprocess_stream_shell(command: str, cwd: Path, timeout_s: Optional[int])
+    }
+
+    %% structure_pydantic.py
+    class ReadFileArgs {
+        +file_path: str
+        +lines: Optional[str] = None
+    }
+
+    class WriteFileArgs {
+        +file_path: str
+        +content: str
+    }
+
+    class ReplaceLinesArgs {
+        +file_path: str
+        +search: str
+        +first_replaced_line: int
+        +last_replaced_line: int
+        +replace: str
+    }
+
+    class RenameFileArgs {
+        +original_file_path: str
+        +new_file_path: str
+    }
+
+    class DeleteFileArgs {
+        +file_path: str
+    }
+
+    class SearchFilesArgs {
+        +query: str
+        +include_pattern: str = "**/*"
+        +exclude_pattern: Optional[str] = None
+        +case_sensitive: bool = false
+    }
+
+    class RunShellArgs {
+        +command: str
+        +timeout_s: int = 1200
+    }
+
+    %% Relations
+    RunAgent --> InteractiveAgent : utilise
+    InteractiveAgent --> RepoTools : utilise
+    RepoTools --> ReadFileArgs : utilise
+    RepoTools --> WriteFileArgs : utilise
+    RepoTools --> ReplaceLinesArgs : utilise
+    RepoTools --> RenameFileArgs : utilise
+    RepoTools --> DeleteFileArgs : utilise
+    RepoTools --> SearchFilesArgs : utilise
+    RepoTools --> RunShellArgs : utilise
+```

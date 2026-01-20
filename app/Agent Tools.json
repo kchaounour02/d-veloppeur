@@ -1,0 +1,199 @@
+[
+  {
+    "description": "Read the contents of a file. The file path should be relative to the project root. You can optionally specify line ranges with the 'lines' parameter (e.g., \"1-200, 450-520\"). If 'lines' is omitted, return the first ~500 lines.",
+    "name": "read_file",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "example": "src/App.tsx"
+        },
+        "lines": {
+          "type": "string",
+          "example": "1-200, 450-520"
+        }
+      },
+      "required": ["file_path"]
+    }
+  },
+  {
+    "description": "Regex-based code search with file filtering and context. Search using a regex pattern across files. Parameters: query (regex), include_pattern (glob), exclude_pattern (glob), case_sensitive (default: false).",
+    "name": "search_files",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "example": "useEffect\\("
+        },
+        "include_pattern": {
+          "type": "string",
+          "example": "src/"
+        },
+        "exclude_pattern": {
+          "type": "string",
+          "example": "src/components/ui/"
+        },
+        "case_sensitive": {
+          "type": "boolean",
+          "example": false
+        }
+      },
+      "required": ["query", "include_pattern"]
+    }
+  },
+  {
+    "description": "Write a file (create or overwrite). The file path must be relative to the project root. Use this mainly to create new files or when line-based replacement is not suitable.",
+    "name": "write_file",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "example": "src/main.ts"
+        },
+        "content": {
+          "type": "string",
+          "example": "console.log('Hello, World!')"
+        }
+      },
+      "required": ["file_path", "content"]
+    }
+  },
+  {
+    "description": "Line-based search and replace in an existing file using explicit line numbers (1-indexed). This is the preferred tool to modify existing code without rewriting full files. Provide file_path, search (with optional ellipsis ...), first_replaced_line, last_replaced_line, replace.",
+    "name": "replace_lines",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "example": "src/components/TaskList.tsx"
+        },
+        "search": {
+          "type": "string",
+          "example": " const handleTaskComplete = (taskId: string) => {\\n setTasks(tasks.map(task =>\\n...\\n ));\\n };"
+        },
+        "first_replaced_line": {
+          "type": "number",
+          "description": "First line number to replace (1-indexed)",
+          "example": 15
+        },
+        "last_replaced_line": {
+          "type": "number",
+          "description": "Last line number to replace (1-indexed)",
+          "example": 28
+        },
+        "replace": {
+          "type": "string",
+          "description": "New content to replace the matched content (without line numbers)",
+          "example": " const handleTaskComplete = useCallback((taskId: string) => {\\n  // updated implementation\\n }, [tasks]);"
+        }
+      },
+      "required": ["file_path", "search", "first_replaced_line", "last_replaced_line", "replace"]
+    }
+  },
+  {
+    "description": "Rename a file. Both original_file_path and new_file_path must be relative to the project root.",
+    "name": "rename_file",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "original_file_path": {
+          "type": "string",
+          "example": "src/main.ts"
+        },
+        "new_file_path": {
+          "type": "string",
+          "example": "src/main_new.ts"
+        }
+      },
+      "required": ["original_file_path", "new_file_path"]
+    }
+  },
+  {
+    "description": "Delete a file. The file path must be relative to the project root.",
+    "name": "delete_file",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "example": "src/App.tsx"
+        }
+      },
+      "required": ["file_path"]
+    }
+  },
+  {
+    "description": "Add a dependency to the project. Format: package-name@version (e.g., \"lodash@latest\").",
+    "name": "add_dependency",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "package": {
+          "type": "string",
+          "example": "lodash@latest"
+        }
+      },
+      "required": ["package"]
+    }
+  },
+  {
+    "description": "Remove/uninstall a dependency from the project (e.g., \"lodash\").",
+    "name": "remove_dependency",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "package": {
+          "type": "string",
+          "example": "lodash"
+        }
+      },
+      "required": ["package"]
+    }
+  },
+  {
+    "description": "Run npm commands like 'npm install' and 'npm run dev' in the project directory.",
+    "name": "run_npm_commands",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "enum": ["install", "dev", "install_and_dev"],
+          "description": "The npm command to run. 'install_and_dev' will run both 'npm install' and 'npm run dev' sequentially."
+        }
+      },
+      "required": ["command"]
+    }
+  },
+  {
+    "description": "Read terminal logs and errors to help diagnose and fix issues in the application.",
+    "name": "read_terminal_logs",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "log_type": {
+          "type": "string",
+          "enum": ["error", "warning", "all"],
+          "description": "Type of logs to retrieve: 'error' for errors only, 'warning' for warnings only, 'all' for all logs.",
+          "default": "all"
+        },
+        "max_lines": {
+          "type": "integer",
+          "description": "Maximum number of log lines to return. Default is 50.",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "search_term": {
+          "type": "string",
+          "description": "Optional search term to filter logs. Only logs containing this term will be returned."
+        }
+      },
+      "required": []
+    }
+  }
+]

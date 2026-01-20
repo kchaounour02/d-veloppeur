@@ -1,0 +1,45 @@
+sequenceDiagram
+    participant U as Utilisateur
+    participant G as Generator
+    participant LLM as ChatOpenAI
+    participant RT as RepoTools
+    participant FS as Système de Fichiers
+
+    Note over G: 1. Initialisation
+    G->>G: _read_agent_tools()
+    G->>G: _make_llm()
+
+    Note over U,G: 2. Préparation des prompts
+    U->>+G: generate_repo_plan(project_name, segment_json)
+    G->>G: build_prompts_for_segment()
+    G->>G: _read_agent_tools()
+    G->>G: build_prompt_repo_plan_for_segment()
+    G-->>-U: (system_prompt, human_prompt)
+
+    Note over U,G,LLM: 3. Génération du plan
+    U->>+G: generate_repo_plan(system_text, human_message)
+    G->>+LLM: llm_struct.invoke(messages)
+    LLM-->>-G: RepoPlan (JSON structuré)
+    alt Erreur de validation
+        G->>LLM: Tentative de correction
+        LLM-->>G: RepoPlan corrigé
+    end
+    G-->>-U: RepoPlan validé
+
+    Note over U,RT,FS: 4. Exécution du plan
+    U->>+RT: execute_repo_plan(plan, base_path)
+    loop Pour chaque fichier dans plan.files
+        loop Pour chaque action dans file.actions
+            RT->>RT: Exécute l'action (read/write/replace/...)
+            RT->>FS: Interaction avec le système de fichiers
+            FS-->>RT: Résultat de l'opération
+        end
+    end
+    RT-->>-U: Résumé des opérations
+
+    Note over U,RT: 5. Gestion des dépendances (optionnel)
+    alt Si des actions npm sont présentes
+        U->>RT: run_npm_commands(command)
+        RT->>RT: Exécute npm install/dev
+        RT-->>U: Résultat de la commande
+    end

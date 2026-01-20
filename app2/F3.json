@@ -1,0 +1,257 @@
+{
+  "type": "fonctConf",
+  "feature_name": "Browse the catalog and new arrivals",
+  "complete_feature_documentation": {
+    "feature_specification": {
+      "purpose": "Permettre aux clients de découvrir tous les produits ainsi que les nouveautés facilement.",
+      "user_intent": "Consulter le catalogue, explorer les dernières nouveautés, obtenir des informations détaillées sur chaque produit.",
+      "main_use_cases": [
+        {
+          "id": "A",
+          "label": "Le client parcourt la page dédiée aux nouveautés et explore toutes les collections disponibles."
+        }
+      ],
+      "nominal_scenario": [
+        {
+          "step": 1,
+          "label": "Le client accède à la page catalogue ou nouveautés."
+        },
+        {
+          "step": 2,
+          "label": "Le client fait défiler les produits ou galeries."
+        },
+        {
+          "step": 3,
+          "label": "Le client clique sur un produit pour voir ses détails."
+        },
+        {
+          "step": 4,
+          "label": "Le client ajoute le produit à une liste ou au panier s'il le souhaite."
+        }
+      ],
+      "alternative_scenarios": [
+        {
+          "label": "Aucun produit trouvé dans une catégorie sélectionnée."
+        }
+      ],
+      "inputs": [
+        {
+          "name": "Aucune saisie requise lors de la navigation",
+          "required": false,
+          "type": "text",
+          "constraints": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Photo principale du produit",
+          "channel": ["screen"],
+          "description": "Image principale affichée dans la grille ou le listing."
+        },
+        {
+          "name": "Prix",
+          "channel": ["screen"],
+          "description": "Tarif affiché pour chaque produit."
+        },
+        {
+          "name": "Disponibilité en stock",
+          "channel": ["screen"],
+          "description": "Indication si le produit est en stock ou non."
+        },
+        {
+          "name": "Avis ou notes des clients",
+          "channel": ["screen"],
+          "description": "Notations et avis laissés par d’autres clients."
+        },
+        {
+          "name": "Description courte",
+          "channel": ["screen"],
+          "description": "Résumé ou texte descriptif du produit."
+        }
+      ],
+      "success_conditions": [
+        "Les clients peuvent parcourir toutes les collections et voir les nouveautés avec des informations complètes pour chaque produit."
+      ],
+      "failure_conditions": [
+        "Aucun produit n’est trouvé ou des problèmes de chargement empêchent la navigation."
+      ],
+      "constraints_and_expectations": [
+        "Aucune contrainte ou attente particulière signalée."
+      ]
+    },
+    "functional_architecture": {
+      "project_overview": {
+        "problem_or_need": "Rendre le catalogue produit et les nouveautés accessibles et attractifs.",
+        "target_users": [
+          "Clients, nouveaux visiteurs, utilisateurs mobiles et desktop"
+        ],
+        "context_of_use": "Navigation sur le site ou l’application pour consulter l’offre et découvrir les nouveautés.",
+        "key_action_to_enable": "Parcourir facilement les produits et accéder à leurs détails.",
+        "expected_benefit": "Meilleure découverte des produits, incitation à l’achat et à la visite en magasin."
+      },
+      "high_level_architecture": [
+        "Présentation des produits sous forme de grille ou de galeries, page dédiée aux nouveautés, responsive design."
+      ],
+      "screens_and_navigation": {
+        "screens": [
+          {
+            "name": "Catalogue produits",
+            "purpose": "Afficher la liste des collections et produits disponibles.",
+            "main_elements": [
+              "Grille produits",
+              "Filtres de navigation",
+              "Accès aux nouveautés"
+            ]
+          },
+          {
+            "name": "Page Nouveautés",
+            "purpose": "Mettre en avant les derniers produits ajoutés.",
+            "main_elements": [
+              "Liste nouveautés",
+              "Images produits",
+              "Descriptions courtes"
+            ]
+          },
+          {
+            "name": "Fiche produit",
+            "purpose": "Afficher tous les détails d’un produit sélectionné.",
+            "main_elements": [
+              "Visuels détaillés",
+              "Prix",
+              "Disponibilité",
+              "Description",
+              "Avis clients"
+            ]
+          }
+        ],
+        "navigation_flows": [
+          {
+            "from": "Accueil",
+            "to": "Catalogue produits",
+            "conditions": "En cliquant sur le menu catalogue."
+          },
+          {
+            "from": "Catalogue produits",
+            "to": "Fiche produit",
+            "conditions": "En cliquant sur un produit de la liste."
+          },
+          {
+            "from": "Page Nouveautés",
+            "to": "Fiche produit",
+            "conditions": "En cliquant sur un produit nouveauté."
+          }
+        ]
+      },
+      "functional_components": [
+        {
+          "screen": "Catalogue produits",
+          "components": [
+            {
+              "name": "Liste de produits",
+              "purpose": "Afficher dynamiquement les produits avec visuels et prix."
+            }
+          ]
+        }
+      ],
+      "feature_architecture_details": [
+        {
+          "feature": "Navigation catalogue et nouveautés",
+          "functional_purpose": "Exploration des produits par l’utilisateur.",
+          "screens_involved": [
+            "Catalogue produits",
+            "Page Nouveautés",
+            "Fiche produit"
+          ],
+          "functional_flow": [
+            "Sélection d’une catégorie ou d’une nouveauté",
+            "Affichage des produits/grilles",
+            "Accès aux détails"
+          ],
+          "variations": [
+            "Affichage mobile/tablette/desktop"
+          ],
+          "dependencies": [
+            "Flux de données produits à jour"
+          ]
+        }
+      ],
+      "business_object_model": [
+        {
+          "object": "Produit",
+          "description": "Article proposé à la vente.",
+          "attributes": [
+            {
+              "name": "photo principale",
+              "required": true,
+              "type": "image",
+              "constraints": []
+            },
+            {
+              "name": "prix",
+              "required": true,
+              "type": "number",
+              "constraints": []
+            },
+            {
+              "name": "disponibilité",
+              "required": true,
+              "type": "boolean",
+              "constraints": []
+            },
+            {
+              "name": "avis",
+              "required": false,
+              "type": "text",
+              "constraints": []
+            },
+            {
+              "name": "description courte",
+              "required": false,
+              "type": "text",
+              "constraints": []
+            }
+          ],
+          "relationships": [
+            {
+              "with": "Catégorie",
+              "cardinality": "plusieurs produits par catégorie",
+              "required": "oui"
+            }
+          ]
+        }
+      ],
+      "functional_business_rules": [
+        "Afficher tous les produits disponibles avec informations requises."
+      ],
+      "validation_rules": [
+        "Vérifier qu’une image, un prix et la disponibilité sont présents pour chaque produit."
+      ],
+      "functional_constraints": [
+        "Aucune contrainte spécifique annoncée."
+      ],
+      "consolidated_summary": {
+        "main_structure": [
+          "Catalogue produits, Page Nouveautés, Fiche produit"
+        ],
+        "main_screens": [
+          "Catalogue produits",
+          "Page Nouveautés",
+          "Fiche produit"
+        ],
+        "main_objects": [
+          "Produit",
+          "Catégorie"
+        ],
+        "key_rules": [
+          "Afficher tous les produits avec info requises"
+        ],
+        "main_constraints": [
+          "Responsive, pas de contrainte spécifique"
+        ],
+        "important_dependencies": [
+          "Source de données produit fiable et à jour"
+        ]
+      }
+    }
+  }
+}

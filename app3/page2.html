@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio — Dashboard</title>
+    <style>
+      :root{
+        --bg0:#070A12;
+        --bg1:#0B1022;
+        --card: rgba(255,255,255,.08);
+        --card2: rgba(255,255,255,.06);
+        --border: rgba(255,255,255,.12);
+        --text: rgba(255,255,255,.92);
+        --muted: rgba(255,255,255,.68);
+        --shadow: 0 18px 60px rgba(0,0,0,.55);
+        --r: 22px;
+      }
+      *{ box-sizing:border-box; }
+      html,body{ height:100%; }
+      body{
+        margin:0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background:
+          radial-gradient(1200px 700px at 20% 0%, rgba(72,224,255,.26), transparent 62%),
+          radial-gradient(1000px 700px at 85% 15%, rgba(255,84,193,.22), transparent 58%),
+          radial-gradient(900px 700px at 50% 100%, rgba(157,87,255,.22), transparent 60%),
+          linear-gradient(180deg, var(--bg0), var(--bg1));
+        overflow-x:hidden;
+      }
+
+      .wrap{
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 28px 18px 70px;
+      }
+
+      .top{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .left{
+        display:flex;
+        align-items:center;
+        gap: 12px;
+      }
+
+      .logo{
+        width:42px; height:42px; border-radius: 14px;
+        background:
+          radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.15) 42%, transparent 65%),
+          linear-gradient(135deg, rgba(255,84,193,1), rgba(72,224,255,1));
+        box-shadow: 0 18px 40px rgba(72,224,255,.18);
+        position:relative;
+      }
+      .logo:after{
+        content:"";
+        position:absolute; inset:1px;
+        border-radius: 13px;
+        background: rgba(0,0,0,.15);
+        mix-blend-mode: overlay;
+      }
+
+      .meta h1{ margin:0; font-size:16px; }
+      .meta p{ margin:0; font-size:12px; color: var(--muted); }
+
+      .btn{
+        border: 1px solid rgba(255,255,255,.14);
+        background: rgba(255,255,255,.06);
+        color: var(--text);
+        padding: 11px 14px;
+        border-radius: 999px;
+        font-weight: 650;
+        letter-spacing:.2px;
+        cursor:pointer;
+        transition: transform .15s ease, opacity .15s ease, background .15s ease, border-color .15s ease;
+        box-shadow: 0 18px 40px rgba(0,0,0,.35);
+        display:inline-flex; align-items:center; gap:10px;
+        user-select:none;
+        text-decoration:none;
+      }
+      .btn:hover{ transform: translateY(-1px); opacity:.95; }
+      .btn:active{ transform: translateY(0px) scale(.99); }
+
+      .btn.danger{
+        border-color: rgba(255,120,120,.28);
+        background: rgba(255,120,120,.08);
+      }
+
+      .grid{
+        display:grid;
+        grid-template-columns: 1.2fr .8fr;
+        gap: 18px;
+        margin-top: 16px;
+      }
+
+      @media (max-width: 920px){
+        .grid{ grid-template-columns: 1fr; }
+      }
+
+      .card{
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, var(--card), var(--card2));
+        border-radius: var(--r);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+        overflow:hidden;
+        position:relative;
+      }
+
+      .card::before{
+        content:"";
+        position:absolute; inset:-1px;
+        background: radial-gradient(700px 200px at 20% 0%, rgba(255,255,255,.12), transparent 55%);
+        pointer-events:none;
+      }
+
+      .main{
+        padding: 22px 22px 18px;
+      }
+
+      .headline{
+        display:flex;
+        align-items:flex-start;
+        justify-content:space-between;
+        gap: 12px;
+      }
+
+      .headline h2{
+        margin:0;
+        font-size: 22px;
+        letter-spacing: -.4px;
+      }
+      .headline p{
+        margin: 8px 0 0;
+        color: var(--muted);
+        max-width: 60ch;
+        line-height:1.45;
+        font-size: 13px;
+      }
+
+      .pill{
+        padding: 9px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,.14);
+        background: rgba(255,255,255,.06);
+        color: rgba(255,255,255,.78);
+        font-size: 12px;
+        display:inline-flex;
+        align-items:center;
+        gap: 10px;
+        white-space:nowrap;
+      }
+
+      .accent-dot{
+        width: 10px; height: 10px; border-radius:999px;
+        background: linear-gradient(135deg, rgba(157,87,255,1), rgba(72,224,255,1));
+        box-shadow: 0 10px 30px rgba(157,87,255,.2);
+      }
+
+      .cards{
+        display:grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      @media (max-width: 520px){
+        .cards{ grid-template-columns: 1fr; }
+      }
+
+      .stat{
+        border-radius: 18px;
+        border: 1px solid rgba(255,255,255,.12);
+        background: rgba(255,255,255,.05);
+        padding: 14px;
+        box-shadow: 0 18px 50px rgba(0,0,0,.25);
+        backdrop-filter: blur(10px);
+        position:relative;
+        overflow:hidden;
+        min-height: 92px;
+      }
+
+      .stat:before{
+        content:"";
+        position:absolute; inset:-1px;
+        background: radial-gradient(260px 120px at 20% 0%, rgba(255,255,255,.12), transparent 60%);
+        pointer-events:none;
+      }
+
+      .k{ font-size: 12px; color: rgba(255,255,255,.78); margin:0 0 7px; }
+      .v{ margin:0; font-size: 14px; color: rgba(255,255,255,.9); }
+      .small{ margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+      .side{
+        padding: 18px;
+      }
+
+      .side h3{
+        margin:0 0 8px;
+        font-size: 14px;
+        color: rgba(255,255,255,.86);
+      }
+      .side p{
+        margin:0 0 14px;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height:1.45;
+      }
+
+      .list{
+        display:flex;
+        flex-direction:column;
+        gap: 10px;
+      }
+
+      .item{
+        border-radius: 18px;
+        border: 1px solid rgba(255,255,255,.12);
+        background: rgba(255,255,255,.05);
+        padding: 12px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap: 12px;
+        box-shadow: 0 18px 50px rgba(0,0,0,.20);
+        backdrop-filter: blur(10px);
+      }
+
+      .item strong{ display:block; font-size: 13px; }
+      .item span{ display:block; font-size: 12px; color: var(--muted); margin-top:2px; }
+
+      .empty{
+        padding: 18px;
+        border-radius: 18px;
+        border: 1px dashed rgba(255,255,255,.18);
+        color: rgba(255,255,255,.75);
+        background: rgba(255,255,255,.04);
+      }
+
+      .footer{
+        margin-top: 18px;
+        color: rgba(255,255,255,.55);
+        font-size: 12px;
+        text-align:center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <div class="left">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="meta">
+            <h1>Dashboard</h1>
+            <p>Lit l’ID dans l’URL + récupère depuis localStorage</p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a class="btn" href="index.html">← Retour</a>
+          <button class="btn danger" id="deleteBtn" type="button">Supprimer</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <div class="main">
+            <div class="headline">
+              <div>
+                <h2 id="projectTitle">Projet</h2>
+                <p id="projectDesc">
+                  Cette zone affiche le projet correspondant à l’ID présent dans l’URL.
+                </p>
+              </div>
+              <div class="pill" id="accentPill">
+                <span class="accent-dot" aria-hidden="true"></span>
+                <span id="accentText">Accent</span>
+              </div>
+            </div>
+
+            <div class="cards">
+              <div class="stat">
+                <p class="k">Type</p>
+                <p class="v" id="projectType">—</p>
+                <div class="small">Catégorie choisie sur la page 1.</div>
+              </div>
+
+              <div class="stat">
+                <p class="k">Créé le</p>
+                <p class="v" id="projectDate">—</p>
+                <div class="small">Date générée automatiquement lors de la création.</div>
+              </div>
+
+              <div class="stat">
+                <p class="k">ID</p>
+                <p class="v" id="projectId">—</p>
+                <div class="small">Passé via <code>?id=...</code> depuis la page 1.</div>
+              </div>
+
+              <div class="stat">
+                <p class="k">État</p>
+                <p class="v" id="projectState">—</p>
+                <div class="small">Démo : état calculé côté client.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="side">
+            <h3>Projets récents</h3>
+            <p>Liste des projets stockés dans ton navigateur (les derniers en haut).</p>
+            <div class="list" id="recentList"></div>
+            <div class="footer">Astuce : crée plusieurs projets pour voir la liste.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer">© Demo UI — 2 pages complémentaires</div>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      function loadProjects() {
+        try {
+          return JSON.parse(localStorage.getItem("studio_projects") || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      function saveProjects(list) {
+        localStorage.setItem("studio_projects", JSON.stringify(list));
+      }
+
+      function fmtDate(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
+        } catch {
+          return "—";
+        }
+      }
+
+      function getIdFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("id");
+      }
+
+      function accentGradient(name) {
+        // Choix simple pour varier l'accent sans dépendance externe
+        const map = {
+          Aurora: "linear-gradient(135deg, rgba(157,87,255,1), rgba(72,224,255,1))",
+          Candy:  "linear-gradient(135deg, rgba(255,84,193,1), rgba(157,87,255,1))",
+          Ocean:  "linear-gradient(135deg, rgba(72,224,255,1), rgba(50,150,255,1))",
+          Violet: "linear-gradient(135deg, rgba(157,87,255,1), rgba(120,90,255,1))"
+        };
+        return map[name] || map.Aurora;
+      }
+
+      function render(project, projects) {
+        if (!project) {
+          $("projectTitle").textContent = "Projet introuvable";
+          $("projectDesc").innerHTML =
+            "Aucun projet ne correspond à cet ID. Retourne à la page 1 et crée un projet.";
+          $("projectType").textContent = "—";
+          $("projectDate").textContent = "—";
+          $("projectId").textContent = "—";
+          $("projectState").textContent = "—";
+          $("accentText").textContent = "—";
+          $("deleteBtn").disabled = true;
+          $("deleteBtn").style.opacity = ".5";
+          $("deleteBtn").style.cursor = "not-allowed";
+        } else {
+          $("projectTitle").textContent = project.name;
+          $("projectDesc").textContent =
+            "Voici le projet chargé depuis localStorage, via l’ID passé dans l’URL.";
+          $("projectType").textContent = project.type;
+          $("projectDate").textContent = fmtDate(project.createdAt);
+          $("projectId").textContent = project.id;
+          $("projectState").textContent = "Ready ✦";
+          $("accentText").textContent = project.accent;
+
+          const dot = document.querySelector(".accent-dot");
+          dot.style.background = accentGradient(project.accent);
+
+          $("deleteBtn").disabled = false;
+          $("deleteBtn").style.opacity = "1";
+          $("deleteBtn").style.cursor = "pointer";
+        }
+
+        // Recent list
+        const list = $("recentList");
+        list.innerHTML = "";
+
+        if (!projects.length) {
+          const div = document.createElement("div");
+          div.className = "empty";
+          div.textContent = "Aucun projet encore. Retourne sur la page 1 pour en créer.";
+          list.appendChild(div);
+          return;
+        }
+
+        projects.slice(0, 5).forEach((p) => {
+          const item = document.createElement("a");
+          item.className = "item";
+          item.href = `dashboard.html?id=${encodeURIComponent(p.id)}`;
+          item.style.textDecoration = "none";
+          item.innerHTML = `
+            <div>
+              <strong>${escapeHtml(p.name)}</strong>
+              <span>${escapeHtml(p.type)} • ${escapeHtml(p.accent)}</span>
+            </div>
+            <span style="color: rgba(255,255,255,.65); font-weight:700;">→</span>
+          `;
+          list.appendChild(item);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+        }[m]));
+      }
+
+      // Init
+      const projects = loadProjects();
+      const id = getIdFromUrl();
+      const project = projects.find((p) => p.id === id);
+
+      render(project, projects);
+
+      $("deleteBtn").addEventListener("click", () => {
+        if (!id) return;
+        const next = loadProjects().filter((p) => p.id !== id);
+        saveProjects(next);
+        window.location.href = "index.html";
+      });
+    </script>
+  </body>
+</html>

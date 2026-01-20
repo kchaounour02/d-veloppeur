@@ -1,0 +1,74 @@
+sequenceDiagram
+    participant U as Utilisateur
+    participant G as generator.py
+    participant R as repo_tools.py
+    participant M as structure_pydantic.py
+    participant F as Système de fichiers
+    participant O as OpenAI API
+
+    U->>G: Exécute le script principal
+    G->>G: Initialise _read_agent_tools()
+    G->>G: Initialise _make_llm()
+    
+    loop Pour chaque génération de plan
+        U->>+G: Appelle generate_repo_plan()
+        G->>G: build_prompts_for_segment()
+        G->>O: Envoie la requête au modèle
+        O-->>G: Reçoit la réponse JSON
+        G->>M: Validation avec Pydantic
+        M-->>G: Retourne RepoPlan validé
+        G-->>-U: Retourne le plan validé
+        
+        U->>+R: execute_repo_plan(plan)
+        
+        loop Pour chaque fichier
+            loop Pour chaque action
+                alt Type d'action
+                    rect rgb(200, 200, 200)
+                    note right of R: read_file
+                    R->>F: Lit le fichier
+                    F-->>R: Retourne le contenu
+                    end
+                    
+                    rect rgb(200, 200, 200)
+                    note right of R: write_file
+                    R->>F: Écrit le fichier
+                    end
+                    
+                    rect rgb(200, 200, 200)
+                    note right of R: replace_lines
+                    R->>F: Lit le fichier
+                    F-->>R: Contenu actuel
+                    R->>R: Modifie les lignes
+                    R->>F: Écrit les modifications
+                    end
+                    
+                    rect rgb(200, 200, 200)
+                    note right of R: rename_file
+                    R->>F: Renomme le fichier
+                    end
+                    
+                    rect rgb(200, 200, 200)
+                    note right of R: delete_file
+                    R->>F: Supprime le fichier
+                    end
+                    
+                    rect rgb(200, 200, 200)
+                    note right of R: search_files
+                    R->>F: Recherche dans les fichiers
+                    F-->>R: Retourne les résultats
+                    end
+                end
+                
+                R-->>U: Statut de l'opération
+            end
+        end
+        
+        R-->>-U: Résumé des opérations
+        
+        alt Si commandes npm
+            U->>R: run_npm_commands()
+            R->>R: Exécute npm install/dev
+            R-->>U: Retourne le résultat
+        end
+    end

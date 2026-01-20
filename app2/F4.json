@@ -1,0 +1,169 @@
+{
+  "type": "fonctConf",
+  "feature_name": "Searching for specific used toys",
+  "complete_feature_documentation": {
+    "feature_specification": {
+      "purpose": "Allow users to quickly find the used toys they want by searching with keywords.",
+      "user_intent": "Quickly find toys matching the name or brand they enter.",
+      "main_use_cases": [
+        {
+          "id": "A",
+          "label": "User enters a toy name in the search bar and views results."
+        }
+      ],
+      "nominal_scenario": [
+        { "step": 1, "label": "User goes to the search bar." },
+        { "step": 2, "label": "User enters the name or brand of the toy." },
+        { "step": 3, "label": "User presses the search button." },
+        { "step": 4, "label": "User views and browses the results." },
+        { "step": 5, "label": "User selects a toy from the results." }
+      ],
+      "alternative_scenarios": [
+        {
+          "label": "No matching toys found for the search input."
+        }
+      ],
+      "inputs": [
+        {
+          "name": "toy_name",
+          "required": true,
+          "type": "text",
+          "constraints": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Search results",
+          "channel": ["screen"],
+          "description": "List of matching used toys with photos, names, price, and other available information."
+        }
+      ],
+      "success_conditions": [
+        "The user finds the desired toy by name or brand quickly."
+      ],
+      "failure_conditions": [
+        "No toys match the search terms entered by the user.",
+        "Technical issues prevent displaying results."
+      ],
+      "constraints_and_expectations": [
+        "Search should be simple and easy to use."
+      ]
+    },
+    "functional_architecture": {
+      "project_overview": {
+        "problem_or_need": "Users need a quick way to find specific used toys they are looking for.",
+        "target_users": ["People searching for used toys"],
+        "context_of_use": "Platform or app where users want to find used toys.",
+        "key_action_to_enable": "Searching by entering toy names.",
+        "expected_benefit": "Less time spent looking for toys, higher satisfaction."
+      },
+      "high_level_architecture": [
+        "Not specified"
+      ],
+      "screens_and_navigation": {
+        "screens": [
+          {
+            "name": "Search page",
+            "purpose": "Allow user to input toy name and view results.",
+            "main_elements": [
+              "Search bar",
+              "Search button",
+              "Result list"
+            ]
+          }
+        ],
+        "navigation_flows": [
+          {
+            "from": "Search page",
+            "to": "Results list",
+            "conditions": "User submits a search query."
+          }
+        ]
+      },
+      "functional_components": [
+        {
+          "screen": "Search page",
+          "components": [
+            {
+              "name": "Search bar",
+              "purpose": "Input toy name or brand."
+            },
+            {
+              "name": "Search button",
+              "purpose": "Triggers the search process."
+            },
+            {
+              "name": "Result list",
+              "purpose": "Shows matching used toys."
+            }
+          ]
+        }
+      ],
+      "feature_architecture_details": [
+        {
+          "feature": "Searching for specific used toys",
+          "functional_purpose": "Enable users to find toys by entering a name.",
+          "screens_involved": ["Search page"],
+          "functional_flow": [
+            "User enters name",
+            "User sees results"
+          ],
+          "variations": [],
+          "dependencies": []
+        }
+      ],
+      "business_object_model": [
+        {
+          "object": "Toy",
+          "description": "Represents a used toy listed for sale.",
+          "attributes": [
+            {
+              "name": "name",
+              "required": true,
+              "type": "text",
+              "constraints": []
+            },
+            {
+              "name": "brand",
+              "required": false,
+              "type": "text",
+              "constraints": []
+            },
+            {
+              "name": "photo",
+              "required": false,
+              "type": "image",
+              "constraints": []
+            },
+            {
+              "name": "price",
+              "required": false,
+              "type": "number",
+              "constraints": []
+            }
+          ],
+          "relationships": []
+        }
+      ],
+      "functional_business_rules": [
+        "A search requires at least a toy name be entered."
+      ],
+      "validation_rules": [
+        "If no toys match, display a helpful message to the user."
+      ],
+      "functional_constraints": [
+        "Search feature must be simple to use."
+      ],
+      "consolidated_summary": {
+        "main_structure": [
+          "Search bar triggers search, results display on same or new page."
+        ],
+        "main_screens": ["Search page"],
+        "main_objects": ["Toy"],
+        "key_rules": ["User can search by name or brand."],
+        "main_constraints": ["Simple and easy interface"],
+        "important_dependencies": []
+      }
+    }
+  }
+}

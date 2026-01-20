@@ -1,0 +1,231 @@
+{
+  "type": "fonctConf",
+  "feature_name": "Book and confirm appointments",
+  "complete_feature_documentation": {
+    "feature_specification": {
+      "purpose": "Permettre au patient de réserver et confirmer simplement un rendez-vous médical proposé.",
+      "user_intent": "Obtenir une réservation garantie en temps réel et une confirmation immédiate de son créneau.",
+      "main_use_cases": [
+        {
+          "id": "A",
+          "label": "Patient réserve en un clic depuis la liste des créneaux disponibles."
+        }
+      ],
+      "nominal_scenario": [
+        {
+          "step": 1,
+          "label": "Le patient clique sur le créneau souhaité dans la liste."
+        },
+        {
+          "step": 2,
+          "label": "Le patient saisit ses coordonnées si nécessaire."
+        },
+        {
+          "step": 3,
+          "label": "Le patient est dirigé ou voit une page de confirmation."
+        },
+        {
+          "step": 4,
+          "label": "Une notification de confirmation lui est envoyée."
+        }
+      ],
+      "alternative_scenarios": [
+        {
+          "label": "Le créneau n’est plus disponible : affichage d’erreur et proposition de choisir un autre."
+        }
+      ],
+      "inputs": [
+        {
+          "name": "Nom du patient",
+          "required": true,
+          "type": "text",
+          "constraints": []
+        },
+        {
+          "name": "Contact du patient",
+          "required": true,
+          "type": "text",
+          "constraints": []
+        },
+        {
+          "name": "Créneau sélectionné",
+          "required": true,
+          "type": "text",
+          "constraints": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Confirmation de réservation",
+          "channel": [
+            "screen",
+            "email",
+            "sms"
+          ],
+          "description": "Détail du rendez-vous, statut, possibilités d’annulation/modification."
+        }
+      ],
+      "success_conditions": [
+        "Le patient a une réservation confirmée, notification reçue, et peut gérer son rendez-vous."
+      ],
+      "failure_conditions": [
+        "Créneau déjà pris ou problème technique, pas de confirmation envoyée."
+      ],
+      "constraints_and_expectations": [
+        "Réservation bloquée si le créneau est pris en même temps.",
+        "Obligation de confirmer l’identité du patient.",
+        "Notifier uniquement si la réservation est réussie.",
+        "Limiter modification/annulation à une période définie."
+      ]
+    },
+    "functional_architecture": {
+      "project_overview": {
+        "problem_or_need": "Complexité ou lenteur dans la réservation/confirmation d’un rendez-vous médical.",
+        "target_users": [
+          "Patients utilisateurs du service de prise de rendez-vous"
+        ],
+        "context_of_use": "Patient en ligne sur l’application web/mobile après choix d’un créneau.",
+        "key_action_to_enable": "Réservation et confirmation instantanées en un clic depuis la liste.",
+        "expected_benefit": "Gain de temps, garantie, réduction des risques de double réservation."
+      },
+      "high_level_architecture": [
+        "Interface de sélection de créneau",
+        "Service de réservation temps réel"
+      ],
+      "screens_and_navigation": {
+        "screens": [
+          {
+            "name": "Liste des créneaux disponibles",
+            "purpose": "Permettre au patient de choisir un créneau pour réserver",
+            "main_elements": [
+              "Boutons de réservation en un clic"
+            ]
+          },
+          {
+            "name": "Page de confirmation",
+            "purpose": "Informer sur la réussite (ou l’échec) de la réservation et donner les détails",
+            "main_elements": [
+              "Statut de réservation, détails, liens d’annulation/modif."
+            ]
+          }
+        ],
+        "navigation_flows": [
+          {
+            "from": "Liste des créneaux disponibles",
+            "to": "Page de confirmation",
+            "conditions": "Après clic sur réserver"
+          }
+        ]
+      },
+      "functional_components": [
+        {
+          "screen": "Liste des créneaux disponibles",
+          "components": [
+            {
+              "name": "Bouton réserver",
+              "purpose": "Démarrer la réservation en temps réel"
+            }
+          ]
+        },
+        {
+          "screen": "Page de confirmation",
+          "components": [
+            {
+              "name": "Bloc statuts et détails",
+              "purpose": "Afficher confirmation, informer patient, proposer gestion du RDV"
+            }
+          ]
+        }
+      ],
+      "feature_architecture_details": [
+        {
+          "feature": "Réservation et confirmation",
+          "functional_purpose": "Sécuriser la réservation, informer instantanément, autoriser gestion post-réservation",
+          "screens_involved": [
+            "Liste des créneaux disponibles",
+            "Page de confirmation"
+          ],
+          "functional_flow": [
+            "Sélection du créneau",
+            "Confirmation en temps réel",
+            "Envoi notification",
+            "Affichage des actions de gestion (annulation/modification)"
+          ],
+          "variations": [],
+          "dependencies": []
+        }
+      ],
+      "business_object_model": [
+        {
+          "object": "Réservation",
+          "description": "Lien entre un créneau et un patient enregistré.",
+          "attributes": [
+            {
+              "name": "créneau",
+              "required": true,
+              "type": "text",
+              "constraints": []
+            },
+            {
+              "name": "patient",
+              "required": true,
+              "type": "text",
+              "constraints": []
+            },
+            {
+              "name": "statut",
+              "required": true,
+              "type": "text",
+              "constraints": [
+                "confirmée",
+                "échouée",
+                "en attente"
+              ]
+            }
+          ],
+          "relationships": [
+            {
+              "with": "Patient",
+              "cardinality": "1",
+              "required": "Oui"
+            },
+            {
+              "with": "Créneau médical",
+              "cardinality": "1",
+              "required": "Oui"
+            }
+          ]
+        }
+      ],
+      "functional_business_rules": [
+        "Impossible de réserver deux fois le même créneau.",
+        "Réservation possible seulement si authentification ou information validée."
+      ],
+      "validation_rules": [
+        "Tous les champs obligatoires doivent être remplis pour valider la réservation."
+      ],
+      "functional_constraints": [
+        "Aucune modification/annulation possible passé un certain délai (à définir)."
+      ],
+      "consolidated_summary": {
+        "main_structure": [
+          "Réservation et confirmation rapide en un clic"
+        ],
+        "main_screens": [
+          "Liste des créneaux disponibles",
+          "Page de confirmation"
+        ],
+        "main_objects": [
+          "Réservation"
+        ],
+        "key_rules": [
+          "Blocage si créneau indisponible pour double réservation"
+        ],
+        "main_constraints": [
+          "Authentification/contrôle d’identité patient, délais de modification..."
+        ],
+        "important_dependencies": []
+      }
+    }
+  }
+}

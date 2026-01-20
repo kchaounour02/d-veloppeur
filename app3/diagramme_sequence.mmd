@@ -1,0 +1,40 @@
+```mermaid
+sequenceDiagram
+    participant U as Utilisateur
+    participant R as run_agent.py
+    participant I as interactive_agent.py
+    participant T as repo_tools.py
+    participant F as Système de fichiers
+    participant N as NPM/Shell
+
+    U->>R: Exécute run_agent.py
+    R->>R: Initialise les chemins et configurations
+    R->>I: Appelle run_interactive_agent()
+    
+    loop Pour chaque étape d'interaction
+        I->>I: Construit le prompt avec build_prompt_interactive_agent_for_segment()
+        I->>I: Appelle le modèle OpenAI/Anthropic
+        alt Lecture de fichier
+            I->>T: tool_read_file()
+            T->>F: Lit le fichier
+            F-->>T: Retourne le contenu
+            T-->>I: Résultat de la lecture
+        else Écriture de fichier
+            I->>T: tool_write_file()
+            T->>F: Écrit le fichier
+            F-->>T: Confirme l'écriture
+            T-->>I: Confirmation
+        else Recherche de fichiers
+            I->>T: tool_search_files()
+            T->>F: Parcourt l'arborescence
+            F-->>T: Liste des fichiers correspondants
+            T-->>I: Résultats de la recherche
+        else Exécution de commande shell
+            I->>T: tool_run_shell() ou tool_run_npm_commands()
+            T->>N: Exécute la commande
+            N-->>T: Sortie de la commande
+            T-->>I: Résultat de l'exécution
+        end
+        I-->>U: Affiche le résultat/message
+    end
+```

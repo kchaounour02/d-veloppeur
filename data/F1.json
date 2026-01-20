@@ -1,0 +1,246 @@
+{
+  "type": "fonctConf",
+  "feature_name": "Search for available medical appointments",
+  "complete_feature_documentation": {
+    "feature_specification": {
+      "purpose": "Permettre au patient de rechercher facilement les créneaux médicaux ouverts selon ses préférences.",
+      "user_intent": "Trouver rapidement un créneau qui lui convient pour une consultation médicale.",
+      "main_use_cases": [
+        {
+          "id": "A",
+          "label": "Filtrer les rendez-vous disponibles par médecin ou spécialité, date/heure, et proximité géographique."
+        }
+      ],
+      "nominal_scenario": [
+        {
+          "step": 1,
+          "label": "Le patient sélectionne un médecin ou une spécialité."
+        },
+        {
+          "step": 2,
+          "label": "Le patient renseigne une date et heure souhaitées."
+        },
+        {
+          "step": 3,
+          "label": "Le patient choisit une zone géographique."
+        },
+        {
+          "step": 4,
+          "label": "Le patient consulte la liste des créneaux proposés."
+        }
+      ],
+      "alternative_scenarios": [
+        {
+          "label": "Aucun créneau ne correspond, le système propose d’appeler le secrétariat."
+        }
+      ],
+      "inputs": [
+        {
+          "name": "Nom du médecin",
+          "required": false,
+          "type": "text",
+          "constraints": []
+        },
+        {
+          "name": "Spécialité",
+          "required": false,
+          "type": "text",
+          "constraints": []
+        },
+        {
+          "name": "Date souhaitée",
+          "required": false,
+          "type": "date",
+          "constraints": []
+        },
+        {
+          "name": "Heure souhaitée",
+          "required": false,
+          "type": "time",
+          "constraints": []
+        },
+        {
+          "name": "Zone géographique",
+          "required": false,
+          "type": "text",
+          "constraints": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Liste des créneaux disponibles",
+          "channel": ["screen"],
+          "description": "Liste des rendez-vous en temps réel correspondant aux critères."
+        }
+      ],
+      "success_conditions": [
+        "Le patient identifie et visualise rapidement un créneau disponible pertinent."
+      ],
+      "failure_conditions": [
+        "Aucun créneau disponible n’est trouvé pour les critères choisis."
+      ],
+      "constraints_and_expectations": [
+        "Afficher les créneaux en temps réel uniquement."
+      ]
+    },
+    "functional_architecture": {
+      "project_overview": {
+        "problem_or_need": "Difficulté à trouver des rendez-vous médicaux adaptés facilement.",
+        "target_users": [
+          "Patients recherchant un rendez-vous médical"
+        ],
+        "context_of_use": "Utilisateur sur application web ou mobile, recherche de créneaux pour un praticien ou une spécialité dans une région donnée.",
+        "key_action_to_enable": "Recherche efficace et affichage rapide des créneaux médicaux.",
+        "expected_benefit": "Gain de temps, meilleure satisfaction et orientation vers un rendez-vous adapté."
+      },
+      "high_level_architecture": [
+        "Interface recherche",
+        "Moteur filtrage temps réel des créneaux"
+      ],
+      "screens_and_navigation": {
+        "screens": [
+          {
+            "name": "Recherche de rendez-vous",
+            "purpose": "Saisir les critères de recherche",
+            "main_elements": [
+              "Champs médecin/spécialité",
+              "Date/heure",
+              "Zone géographique",
+              "Bouton recherche"
+            ]
+          },
+          {
+            "name": "Résultats de recherche",
+            "purpose": "Afficher les créneaux trouvés",
+            "main_elements": [
+              "Liste créneaux en temps réel",
+              "Lien appeler le secrétariat si aucun résultat"
+            ]
+          }
+        ],
+        "navigation_flows": [
+          {
+            "from": "Recherche de rendez-vous",
+            "to": "Résultats de recherche",
+            "conditions": "Après soumission des critères de recherche"
+          },
+          {
+            "from": "Résultats de recherche",
+            "to": "Appel secrétariat",
+            "conditions": "Si aucun créneau n’est affiché et que l’utilisateur clique sur le lien proposé"
+          }
+        ]
+      },
+      "functional_components": [
+        {
+          "screen": "Recherche de rendez-vous",
+          "components": [
+            {
+              "name": "Formulaire de critères",
+              "purpose": "Collecter les informations pour filtrer les créneaux"
+            }
+          ]
+        },
+        {
+          "screen": "Résultats de recherche",
+          "components": [
+            {
+              "name": "Liste créneaux",
+              "purpose": "Afficher uniquement les créneaux disponibles en temps réel"
+            }
+          ]
+        }
+      ],
+      "feature_architecture_details": [
+        {
+          "feature": "Recherche créneaux médicaux",
+          "functional_purpose": "Filtrer et retourner les créneaux adaptés aux critères et en temps réel",
+          "screens_involved": [
+            "Recherche de rendez-vous",
+            "Résultats de recherche"
+          ],
+          "functional_flow": [
+            "Saisie des critères",
+            "Recherche",
+            "Affichage des résultats en temps réel"
+          ],
+          "variations": [],
+          "dependencies": []
+        }
+      ],
+      "business_object_model": [
+        {
+          "object": "Créneau médical",
+          "description": "Période d’un praticien disponible à la réservation",
+          "attributes": [
+            {
+              "name": "médecin",
+              "required": true,
+              "type": "text",
+              "constraints": []
+            },
+            {
+              "name": "spécialité",
+              "required": true,
+              "type": "text",
+              "constraints": []
+            },
+            {
+              "name": "date",
+              "required": true,
+              "type": "date",
+              "constraints": []
+            },
+            {
+              "name": "heure",
+              "required": true,
+              "type": "time",
+              "constraints": []
+            },
+            {
+              "name": "zone géographique",
+              "required": true,
+              "type": "text",
+              "constraints": []
+            }
+          ],
+          "relationships": [
+            {
+              "with": "Patient",
+              "cardinality": "0..*",
+              "required": "Non"
+            }
+          ]
+        }
+      ],
+      "functional_business_rules": [
+        "Ne retourner que les créneaux réellement disponibles au moment de la recherche."
+      ],
+      "validation_rules": [
+        "Les critères de recherche peuvent être vides ou combinés à volonté."
+      ],
+      "functional_constraints": [
+        "Aucune donnée confidentielle affichée outre date, heure, spécificités pratiques."
+      ],
+      "consolidated_summary": {
+        "main_structure": [
+          "Recherche de créneaux médicaux temps réel filtrés"
+        ],
+        "main_screens": [
+          "Recherche de rendez-vous",
+          "Résultats de recherche"
+        ],
+        "main_objects": [
+          "Créneau médical"
+        ],
+        "key_rules": [
+          "Aucun créneau affiché = message proposant d’appeler le secrétariat"
+        ],
+        "main_constraints": [
+          "Affichage en temps réel uniquement"
+        ],
+        "important_dependencies": []
+      }
+    }
+  }
+}
